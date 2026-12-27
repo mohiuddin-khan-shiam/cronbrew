@@ -25,7 +25,7 @@ jobs:
       - name: Syntax check ES modules
         run: npm run check
       - name: Run built-in test suite
-        run: node --test tests/*.test.js
+        run: node --test
       - name: Smoke test CLI commands
         run: |
           node ./bin/cronbrew.js validate "23 4 * * *"
