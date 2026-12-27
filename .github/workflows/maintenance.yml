@@ -1,0 +1,25 @@
+name: Scheduled Maintenance Check
+
+on:
+  schedule:
+    # Non-round UTC Tuesday morning (low congestion: score 0 in cronbrew audit)
+    - cron: "37 5 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Dogfood congestion audit on this workflow schedule
+        run: node ./bin/cronbrew.js audit "37 5 * * 2" --max-score 20
+      - name: Run syntax check and tests
+        run: |
+          npm run check
+          node --test tests/*.test.js

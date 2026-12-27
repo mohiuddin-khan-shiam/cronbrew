@@ -1,0 +1,39 @@
+{
+  "name": "cronbrew",
+  "version": "1.0.0",
+  "description": "Zero-dependency browser cron expression studio, Node.js ESM parser, explainer, next-run simulator, and congestion scorer.",
+  "type": "module",
+  "license": "MIT",
+  "author": "S. M. Mohiuddin Khan Shiam",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "bin": {
+    "cronbrew": "./bin/cronbrew.js"
+  },
+  "files": [
+    "src/",
+    "bin/",
+    "public/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node --check src/index.js src/constants.js src/parser.js src/explainer.js src/scheduler.js src/congestion.js src/presets.js bin/cronbrew.js public/app.js",
+    "start": "node ./bin/cronbrew.js --help",
+    "lint": "eslint ."
+  },
+  "keywords": [
+    "cron",
+    "crontab",
+    "scheduler",
+    "github-actions",
+    "parser",
+    "cli",
+    "zero-dependencies"
+  ]
+}

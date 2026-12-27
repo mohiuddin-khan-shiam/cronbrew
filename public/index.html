@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>cronbrew — Zero-Dependency Cron Expression Studio</title>
+    <meta
+      name="description"
+      content="Parse, explain, simulate, timezone-preview, and congestion-audit 5- and 6-field cron expressions directly in your browser."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">cb</span>
+        <div>
+          <h1>cronbrew</h1>
+          <p class="subtitle">Zero-dependency cron expression studio &amp; congestion auditor</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="theme-toggle" class="btn btn-secondary" type="button" aria-label="Toggle color theme">
+          Light mode
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card hero-card" aria-labelledby="expr-heading">
+        <div class="row-between">
+          <h2 id="expr-heading">Expression</h2>
+          <span id="status-badge" class="badge badge-ok">Valid 5-field</span>
+        </div>
+
+        <div class="expr-input-wrap">
+          <input
+            id="cron-input"
+            type="text"
+            value="23 4 * * *"
+            spellcheck="false"
+            autocomplete="off"
+            aria-label="Cron expression"
+          />
+          <button id="copy-btn" class="btn btn-primary" type="button">Copy</button>
+        </div>
+
+        <div class="controls-grid">
+          <label class="control">
+            <span>Timezone</span>
+            <select id="tz-select">
+              <option value="UTC">UTC</option>
+              <option value="America/New_York">America/New_York</option>
+              <option value="America/Los_Angeles">America/Los_Angeles</option>
+              <option value="Europe/London">Europe/London</option>
+              <option value="Europe/Berlin">Europe/Berlin</option>
+              <option value="Asia/Dhaka">Asia/Dhaka</option>
+              <option value="Asia/Tokyo">Asia/Tokyo</option>
+            </select>
+          </label>
+          <label class="control">
+            <span>Upcoming runs</span>
+            <input id="count-input" type="number" min="1" max="25" value="6" />
+          </label>
+        </div>
+
+        <div id="explanation-box" class="explanation" aria-live="polite"></div>
+        <div id="warnings-box" class="warnings" hidden></div>
+        <div id="error-box" class="error-box" role="alert" hidden></div>
+      </section>
+
+      <div class="two-col">
+        <section class="card" aria-labelledby="congestion-heading">
+          <div class="row-between">
+            <h2 id="congestion-heading">Congestion Audit</h2>
+            <span id="score-pill" class="badge badge-ok">0 / 100</span>
+          </div>
+          <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter-wrap">
+            <div id="meter-fill" class="meter-fill"></div>
+          </div>
+          <p id="congestion-summary" class="muted"></p>
+          <ul id="findings-list" class="findings"></ul>
+          <div id="suggestion-box" class="suggestion" hidden>
+            <span>Suggested jittered alternative:</span>
+            <code id="suggestion-expr"></code>
+            <button id="apply-suggestion" class="btn btn-secondary btn-sm" type="button">Apply</button>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="runs-heading">
+          <h2 id="runs-heading">Next Executions</h2>
+          <ol id="runs-list" class="runs-list"></ol>
+          <div id="tz-preview-wrap">
+            <h3>First Run Across Timezones</h3>
+            <ul id="tz-preview-list" class="tz-list"></ul>
+          </div>
+        </section>
+      </div>
+
+      <section class="card" aria-labelledby="fields-heading">
+        <h2 id="fields-heading">Field Breakdown</h2>
+        <div id="field-grid" class="field-grid"></div>
+      </section>
+
+      <section class="card" aria-labelledby="presets-heading">
+        <h2 id="presets-heading">Curated Presets</h2>
+        <div id="presets-grid" class="presets-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Powered directly by the shared <code>src/</code> ES modules with zero runtime dependencies.
+        Serve from the repository root so <code>../src/index.js</code> resolves cleanly.
+      </p>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

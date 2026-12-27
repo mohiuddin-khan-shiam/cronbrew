@@ -1,0 +1,33 @@
+name: Bug Report
+description: Report incorrect parsing, scheduling, timezone, congestion scoring, or UI behavior.
+labels: ["bug"]
+body:
+  - type: input
+    id: expression
+    attributes:
+      label: Cron expression
+      placeholder: "23 4 * * *"
+    validations:
+      required: true
+  - type: input
+    id: timezone
+    attributes:
+      label: Timezone / start timestamp
+      placeholder: "UTC / 2026-06-01T00:00:00Z"
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: input
+    id: node_version
+    attributes:
+      label: Node.js or browser version
+      placeholder: "Node v24.22.1"
